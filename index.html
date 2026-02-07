@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Formatter | Beautify, Validate & Minify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>🔧 JSON Formatter</h1>
+            <p>Beautify, validate, minify & explore JSON data</p>
+        </header>
+
+        <main>
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <button id="formatBtn" class="tool-btn primary">✨ Beautify</button>
+                    <button id="minifyBtn" class="tool-btn">📦 Minify</button>
+                    <button id="validateBtn" class="tool-btn">✅ Validate</button>
+                    <button id="sortBtn" class="tool-btn">🔤 Sort Keys</button>
+                </div>
+                <div class="toolbar-right">
+                    <select id="indentSize">
+                        <option value="2">2 spaces</option>
+                        <option value="4">4 spaces</option>
+                        <option value="\t">Tab</option>
+                    </select>
+                    <button id="copyBtn" class="tool-btn">📋 Copy</button>
+                    <button id="clearBtn" class="tool-btn">🗑️ Clear</button>
+                    <button id="sampleBtn" class="tool-btn">📄 Sample</button>
+                </div>
+            </div>
+
+            <div class="status-bar" id="statusBar">
+                <span id="statusIcon">💡</span>
+                <span id="statusMsg">Paste your JSON below</span>
+            </div>
+
+            <div class="editor-layout">
+                <div class="editor-pane">
+                    <div class="pane-header">
+                        <span>📥 Input</span>
+                        <span class="char-count" id="inputCount">0 chars</span>
+                    </div>
+                    <textarea id="jsonInput" spellcheck="false" placeholder='{"paste": "your JSON here"}'></textarea>
+                </div>
+                <div class="editor-pane">
+                    <div class="pane-header">
+                        <span>📤 Output</span>
+                        <div class="pane-tabs">
+                            <button class="pane-tab active" data-view="formatted">Formatted</button>
+                            <button class="pane-tab" data-view="tree">Tree View</button>
+                        </div>
+                    </div>
+                    <div id="formattedView" class="output-view active">
+                        <pre id="jsonOutput" class="json-output"></pre>
+                    </div>
+                    <div id="treeView" class="output-view">
+                        <div id="jsonTree" class="json-tree"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-bar" id="statsBar">
+                <span>📊 <strong id="statKeys">0</strong> keys</span>
+                <span>•</span>
+                <span>📏 Depth: <strong id="statDepth">0</strong></span>
+                <span>•</span>
+                <span>📦 Size: <strong id="statSize">0 B</strong></span>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="js/app.js"></script>
+</body>
+</html>
